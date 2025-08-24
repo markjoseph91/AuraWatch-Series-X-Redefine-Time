@@ -3,10 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AuraWatch Series X | Redefine Time</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>AuraWatch Series X | Premium Smartwatch</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
@@ -16,6 +13,8 @@
             --text-light: #86868b;
             --bg-light: #f5f5f7;
             --white: #ffffff;
+            --success: #4caf50;
+            --error: #f44336;
         }
         
         * {
@@ -25,10 +24,11 @@
         }
         
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
             color: var(--text-dark);
             line-height: 1.5;
             overflow-x: hidden;
+            background-color: var(--white);
         }
         
         .container {
@@ -43,11 +43,17 @@
             top: 0;
             left: 0;
             width: 100%;
-            padding: 1.5rem 0;
+            padding: 1.2rem 0;
             background-color: rgba(0, 0, 0, 0.8);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        header.scrolled {
+            padding: 0.8rem 0;
+            background-color: rgba(0, 0, 0, 0.9);
         }
         
         .header-container {
@@ -57,10 +63,17 @@
         }
         
         .logo {
-            font-size: 1.5rem;
+            font-size: 1.8rem;
             font-weight: 700;
             color: var(--white);
             text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 0.5rem;
+            color: var(--primary);
         }
         
         .nav-links {
@@ -72,12 +85,153 @@
             color: var(--white);
             text-decoration: none;
             font-weight: 400;
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             transition: opacity 0.3s;
         }
         
         .nav-links a:hover {
-            opacity: 0.7;
+            opacity: 0.8;
+        }
+        
+        .cart-icon {
+            position: relative;
+            color: var(--white);
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--primary);
+            color: var(--white);
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Cart Modal */
+        .cart-modal {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 350px;
+            height: 100vh;
+            background-color: var(--white);
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            z-index: 1010;
+            transition: right 0.4s ease;
+            padding: 1.5rem;
+            overflow-y: auto;
+        }
+        
+        .cart-modal.open {
+            right: 0;
+        }
+        
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+        
+        .cart-items {
+            margin-bottom: 2rem;
+        }
+        
+        .cart-item {
+            display: flex;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-item img {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-right: 1rem;
+        }
+        
+        .cart-item-details {
+            flex: 1;
+        }
+        
+        .cart-item-title {
+            font-weight: 500;
+            margin-bottom: 0.3rem;
+        }
+        
+        .cart-item-price {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .remove-item {
+            color: var(--error);
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            padding-top: 1rem;
+            border-top: 2px solid #eee;
+        }
+        
+        .checkout-btn {
+            width: 100%;
+            padding: 1rem;
+            background-color: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .checkout-btn:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            display: none;
+        }
+        
+        .overlay.active {
+            display: block;
         }
         
         /* Hero Section */
@@ -108,181 +262,264 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.6));
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.7));
             z-index: -1;
         }
         
         .hero-content {
             max-width: 800px;
             padding: 2rem;
+            animation: fadeIn 1s ease;
         }
         
         .hero h1 {
             font-size: 3.5rem;
             font-weight: 700;
-            margin-bottom: 1rem;
+            margin-bottom: 1.5rem;
             line-height: 1.1;
         }
         
         .hero p {
             font-size: 1.5rem;
-            margin-bottom: 2rem;
+            margin-bottom: 2.5rem;
             font-weight: 300;
         }
         
         .btn {
             display: inline-block;
-            padding: 0.8rem 2rem;
+            padding: 1rem 2.5rem;
             background-color: var(--primary);
             color: var(--white);
             text-decoration: none;
             border-radius: 30px;
             font-weight: 500;
-            transition: background-color 0.3s;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
         }
         
         .btn:hover {
             background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
         }
         
         /* Features Section */
         .features {
-            padding: 5rem 0;
+            padding: 6rem 0;
             background-color: var(--white);
         }
         
         .section-title {
             text-align: center;
-            font-size: 2.5rem;
-            margin-bottom: 3rem;
+            font-size: 2.8rem;
+            margin-bottom: 4rem;
             font-weight: 600;
         }
         
         .features-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
+            gap: 3rem;
         }
         
         .feature-item {
             text-align: center;
-            padding: 2rem;
+            padding: 2.5rem 2rem;
+            border-radius: 12px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            background-color: var(--white);
+        }
+        
+        .feature-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
         }
         
         .feature-icon {
-            font-size: 2.5rem;
+            font-size: 3rem;
             margin-bottom: 1.5rem;
             color: var(--primary);
         }
         
         .feature-title {
             font-size: 1.5rem;
-            margin-bottom: 1rem;
+            margin-bottom: 1.2rem;
             font-weight: 600;
         }
         
         .feature-desc {
             color: var(--text-light);
+            line-height: 1.6;
         }
         
         /* Product Showcase */
         .showcase {
-            padding: 5rem 0;
+            padding: 6rem 0;
             background-color: var(--bg-light);
         }
         
         .showcase-container {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 4rem;
+            gap: 5rem;
             align-items: center;
         }
         
         .showcase-image {
             width: 100%;
-            border-radius: 12px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            transition: transform 0.5s;
+        }
+        
+        .showcase-image:hover {
+            transform: rotate(-2deg) scale(1.02);
         }
         
         .showcase-content h2 {
-            font-size: 2.5rem;
-            margin-bottom: 1.5rem;
+            font-size: 2.8rem;
+            margin-bottom: 1.8rem;
             font-weight: 600;
+            line-height: 1.2;
+        }
+        
+        .showcase-content > p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: var(--text-light);
         }
         
         .feature-list {
             list-style: none;
-            margin: 2rem 0;
+            margin: 2.5rem 0;
         }
         
         .feature-list li {
-            margin-bottom: 1rem;
+            margin-bottom: 1.2rem;
             display: flex;
             align-items: center;
+            font-size: 1.1rem;
         }
         
         .feature-list li i {
             color: var(--primary);
-            margin-right: 0.5rem;
+            margin-right: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: var(--white);
         }
         
         /* Testimonials */
         .testimonials {
-            padding: 5rem 0;
+            padding: 6rem 0;
             background-color: var(--white);
         }
         
         .testimonials-container {
             position: relative;
-            max-width: 800px;
+            max-width: 900px;
             margin: 0 auto;
         }
         
         .testimonial {
             text-align: center;
-            padding: 2rem;
+            padding: 3rem 2rem;
+            background-color: var(--bg-light);
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .testimonial:hover {
+            transform: translateY(-5px);
+        }
+        
+        .testimonial-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 1.5rem;
+            border: 4px solid var(--white);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
         }
         
         .stars {
             color: #ffc107;
-            margin-bottom: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
         }
         
         .testimonial-text {
             font-size: 1.2rem;
             font-style: italic;
             margin-bottom: 1.5rem;
+            line-height: 1.6;
+            color: var(--text-dark);
         }
         
         .testimonial-author {
             font-weight: 600;
+            font-size: 1.1rem;
         }
         
         .testimonial-role {
             color: var(--text-light);
-            font-size: 0.9rem;
+            font-size: 0.95rem;
+        }
+        
+        .testimonial-nav {
+            display: flex;
+            justify-content: center;
+            margin-top: 2rem;
+            gap: 1rem;
+        }
+        
+        .testimonial-nav button {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .testimonial-nav button:hover {
+            color: var(--primary-dark);
         }
         
         /* CTA Section */
         .cta {
-            padding: 5rem 0;
+            padding: 6rem 0;
             background-color: var(--primary);
             color: var(--white);
             text-align: center;
         }
         
         .cta h2 {
-            font-size: 2.5rem;
+            font-size: 2.8rem;
             margin-bottom: 1.5rem;
             font-weight: 600;
         }
         
         .cta p {
-            font-size: 1.2rem;
-            margin-bottom: 2rem;
-            max-width: 600px;
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            max-width: 700px;
             margin-left: auto;
             margin-right: auto;
+            opacity: 0.9;
         }
         
         .btn-light {
@@ -292,15 +529,80 @@
         
         .btn-light:hover {
             background-color: #f2f2f2;
+            color: var(--primary-dark);
+        }
+        
+        /* Notification */
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 1rem 2rem;
+            background-color: var(--success);
+            color: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.5s ease;
+            z-index: 1020;
+        }
+        
+        .notification.show {
+            transform: translateY(0);
+            opacity: 1;
         }
         
         /* Footer */
         footer {
-            padding: 3rem 0;
+            padding: 4rem 0 2rem;
             background-color: var(--bg-light);
             text-align: center;
             color: var(--text-light);
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .social-links a {
+            color: var(--text-dark);
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: var(--primary);
+        }
+        
+        .copyright {
             font-size: 0.9rem;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
         
         /* Responsive Design */
@@ -311,14 +613,19 @@
             
             .showcase-container {
                 grid-template-columns: 1fr;
+                gap: 3rem;
             }
             
             .hero h1 {
-                font-size: 2.5rem;
+                font-size: 2.8rem;
             }
             
             .hero p {
-                font-size: 1.2rem;
+                font-size: 1.3rem;
+            }
+            
+            .section-title {
+                font-size: 2.3rem;
             }
         }
         
@@ -331,29 +638,79 @@
                 display: none;
             }
             
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
             .section-title {
                 font-size: 2rem;
             }
             
-            .hero h1 {
-                font-size: 2rem;
+            .showcase-content h2 {
+                font-size: 2.2rem;
+            }
+            
+            .cta h2 {
+                font-size: 2.2rem;
+            }
+            
+            .cta p {
+                font-size: 1.1rem;
+            }
+            
+            .cart-modal {
+                width: 100%;
+                right: -100%;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                gap: 1rem;
             }
         }
     </style>
 </head>
 <body>
+    <!-- Overlay -->
+    <div class="overlay" id="overlay"></div>
+
     <!-- Header -->
-    <header>
+    <header id="header">
         <div class="container header-container">
-            <a href="#" class="logo">AuraTech</a>
+            <a href="#" class="logo"><i class="fas fa-star"></i>AuraTech</a>
             <nav class="nav-links">
-                <a href="#">Home</a>
-                <a href="#">Products</a>
-                <a href="#">Features</a>
-                <a href="#">Support</a>
+                <a href="#features">Features</a>
+                <a href="#showcase">Design</a>
+                <a href="#testimonials">Reviews</a>
+                <a href="#cta">Pricing</a>
             </nav>
+            <div class="cart-icon" id="cart-icon">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cart-count">0</span>
+            </div>
         </div>
     </header>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cart-modal">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="close-cart" id="close-cart"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Cart items will be added here dynamically -->
+            <p class="empty-cart-message" id="empty-cart-message">Your cart is empty</p>
+        </div>
+        <div class="cart-total">
+            <span>Total:</span>
+            <span id="cart-total-price">$0.00</span>
+        </div>
+        <button class="checkout-btn" id="checkout-btn">Proceed to Checkout</button>
+    </div>
 
     <!-- Hero Section -->
     <section class="hero">
@@ -365,12 +722,12 @@
         <div class="hero-content">
             <h1>AuraWatch Series X - Redefine Time</h1>
             <p>Experience the future of wearable technology with unparalleled precision and style.</p>
-            <a href="#" class="btn">Shop Now</a>
+            <button class="btn" id="hero-cta">Shop Now</button>
         </div>
     </section>
 
     <!-- Features Section -->
-    <section class="features">
+    <section class="features" id="features">
         <div class="container">
             <h2 class="section-title">Designed for Excellence</h2>
             <div class="features-grid">
@@ -400,7 +757,7 @@
     </section>
 
     <!-- Product Showcase -->
-    <section class="showcase">
+    <section class="showcase" id="showcase">
         <div class="container showcase-container">
             <div>
                 <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1099&q=80" alt="AuraWatch Series X" class="showcase-image">
@@ -414,17 +771,18 @@
                     <li><i class="fas fa-check-circle"></i> Customizable watch faces and bands</li>
                     <li><i class="fas fa-check-circle"></i> Built-in GPS for accurate activity tracking</li>
                 </ul>
-                <a href="#" class="btn">Learn More</a>
+                <button class="btn btn-outline" id="learn-more">Learn More</button>
             </div>
         </div>
     </section>
 
     <!-- Testimonials -->
-    <section class="testimonials">
+    <section class="testimonials" id="testimonials">
         <div class="container">
             <h2 class="section-title">What Our Customers Say</h2>
             <div class="testimonials-container">
                 <div class="testimonial">
+                    <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Sarah Johnson" class="testimonial-avatar">
                     <div class="stars">
                         <i class="fas fa-star"></i>
                         <i class="fas fa-star"></i>
@@ -436,62 +794,234 @@
                     <p class="testimonial-author">Sarah Johnson</p>
                     <p class="testimonial-role">Professional Athlete</p>
                 </div>
+                <div class="testimonial-nav">
+                    <button id="prev-testimonial"><i class="fas fa-chevron-left"></i></button>
+                    <button id="next-testimonial"><i class="fas fa-chevron-right"></i></button>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- Final CTA -->
-    <section class="cta">
+    <section class="cta" id="cta">
         <div class="container">
             <h2>Experience the Difference Today</h2>
             <p>Join thousands of satisfied customers who have elevated their lifestyle with AuraWatch Series X.</p>
-            <a href="#" class="btn btn-light">Add to Cart</a>
+            <button class="btn btn-light" id="add-to-cart">Add to Cart - $399</button>
         </div>
     </section>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        Product added to cart successfully!
+    </div>
 
     <!-- Footer -->
     <footer>
         <div class="container">
-            <p>© 2023 AuraTech. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#">Home</a>
+                <a href="#features">Features</a>
+                <a href="#showcase">Design</a>
+                <a href="#testimonials">Reviews</a>
+                <a href="#cta">Pricing</a>
+                <a href="#">Support</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p class="copyright">© 2023 AuraTech. All rights reserved.</p>
         </div>
     </footer>
 
     <script>
-        // Simple testimonial carousel functionality
-        document.addEventListener('DOMContentLoaded', function() {
-            const testimonials = [
-                {
-                    text: "I've been using the AuraWatch for three months now, and it has completely transformed how I track my fitness and manage my daily routine. The battery life is incredible!",
-                    author: "Sarah Johnson",
-                    role: "Professional Athlete"
-                },
-                {
-                    text: "As a designer, I appreciate beautiful products. The AuraWatch doesn't just look stunning—it performs flawlessly. The health metrics have helped me improve my sleep and reduce stress.",
-                    author: "Michael Chen",
-                    role: "Creative Director"
-                },
-                {
-                    text: "I was skeptical about smartwatches until I tried the AuraWatch. The intuitive interface and seamless connectivity with my phone make it indispensable now.",
-                    author: "James Wilson",
-                    role: "Tech Entrepreneur"
+        // DOM Elements
+        const header = document.getElementById('header');
+        const cartIcon = document.getElementById('cart-icon');
+        const cartModal = document.getElementById('cart-modal');
+        const closeCart = document.getElementById('close-cart');
+        const overlay = document.getElementById('overlay');
+        const cartCount = document.getElementById('cart-count');
+        const cartItems = document.getElementById('cart-items');
+        const emptyCartMessage = document.getElementById('empty-cart-message');
+        const cartTotalPrice = document.getElementById('cart-total-price');
+        const checkoutBtn = document.getElementById('checkout-btn');
+        const addToCartBtn = document.getElementById('add-to-cart');
+        const heroCtaBtn = document.getElementById('hero-cta');
+        const learnMoreBtn = document.getElementById('learn-more');
+        const notification = document.getElementById('notification');
+        
+        // Testimonial navigation
+        const prevTestimonial = document.getElementById('prev-testimonial');
+        const nextTestimonial = document.getElementById('next-testimonial');
+        
+        // Cart data
+        let cart = [];
+        const product = {
+            id: 1,
+            name: 'AuraWatch Series X',
+            price: 399,
+            image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1099&q=80'
+        };
+        
+        // Initialize page
+        function init() {
+            updateCartUI();
+            setupEventListeners();
+            setupScrollHeader();
+        }
+        
+        // Set up event listeners
+        function setupEventListeners() {
+            // Cart functionality
+            cartIcon.addEventListener('click', openCart);
+            closeCart.addEventListener('click', closeCartModal);
+            overlay.addEventListener('click', closeCartModal);
+            addToCartBtn.addEventListener('click', addToCart);
+            heroCtaBtn.addEventListener('click', addToCart);
+            checkoutBtn.addEventListener('click', checkout);
+            
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Learn more button
+            learnMoreBtn.addEventListener('click', () => {
+                document.getElementById('features').scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            // Testimonial navigation
+            prevTestimonial.addEventListener('click', () => showNotification("Previous testimonial clicked"));
+            nextTestimonial.addEventListener('click', () => showNotification("Next testimonial clicked"));
+        }
+        
+        // Header scroll effect
+        function setupScrollHeader() {
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
                 }
-            ];
+            });
+        }
+        
+        // Cart functions
+        function openCart() {
+            cartModal.classList.add('open');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeCartModal() {
+            cartModal.classList.remove('open');
+            overlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        
+        function addToCart() {
+            cart.push(product);
+            updateCartUI();
+            showNotification('Product added to cart successfully!');
             
-            let currentTestimonial = 0;
-            const testimonialElement = document.querySelector('.testimonial');
+            // Open cart after adding a product
+            openCart();
+        }
+        
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+        
+        function updateCartUI() {
+            // Update cart count
+            cartCount.textContent = cart.length;
             
-            function rotateTestimonial() {
-                currentTestimonial = (currentTestimonial + 1) % testimonials.length;
-                const testimonial = testimonials[currentTestimonial];
-                
-                testimonialElement.querySelector('.testimonial-text').textContent = testimonial.text;
-                testimonialElement.querySelector('.testimonial-author').textContent = testimonial.author;
-                testimonialElement.querySelector('.testimonial-role').textContent = testimonial.role;
+            // Clear cart items
+            cartItems.innerHTML = '';
+            
+            if (cart.length === 0) {
+                emptyCartMessage.style.display = 'block';
+                checkoutBtn.disabled = true;
+                checkoutBtn.style.opacity = '0.7';
+                cartTotalPrice.textContent = '$0.00';
+                return;
             }
             
-            // Change testimonial every 5 seconds
-            setInterval(rotateTestimonial, 5000);
-        });
+            emptyCartMessage.style.display = 'none';
+            checkoutBtn.disabled = false;
+            checkoutBtn.style.opacity = '1';
+            
+            // Add items to cart
+            let total = 0;
+            cart.forEach((item, index) => {
+                total += item.price;
+                
+                const cartItemElement = document.createElement('div');
+                cartItemElement.className = 'cart-item';
+                cartItemElement.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}">
+                    <div class="cart-item-details">
+                        <div class="cart-item-title">${item.name}</div>
+                        <div class="cart-item-price">$${item.price.toFixed(2)}</div>
+                    </div>
+                    <button class="remove-item" onclick="removeFromCart(${index})">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                `;
+                
+                cartItems.appendChild(cartItemElement);
+            });
+            
+            // Update total price
+            cartTotalPrice.textContent = `$${total.toFixed(2)}`;
+        }
+        
+        function checkout() {
+            if (cart.length === 0) return;
+            
+            showNotification('Redirecting to checkout...');
+            
+            // Simulate checkout process
+            setTimeout(() => {
+                alert('Checkout completed successfully! Thank you for your purchase.');
+                cart = [];
+                updateCartUI();
+                closeCartModal();
+            }, 1000);
+        }
+        
+        function showNotification(message) {
+            notification.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Initialize the page
+        init();
+        
+        // Make removeFromCart available globally for onclick attributes
+        window.removeFromCart = removeFromCart;
     </script>
 </body>
 </html>
